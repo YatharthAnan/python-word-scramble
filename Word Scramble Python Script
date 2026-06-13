@@ -1,0 +1,33 @@
+import random
+
+def run_word_scramble():
+    print("Welcome to the Botanical Word Scramble!")
+    print("Unscramble the letters to reveal the hidden word.\n")
+    
+    # Word bank - feel free to expand or change the theme
+    words = ['monstera', 'terrarium', 'succulent', 'chlorophyll', 'propagation', 'photosynthesis']
+    target_word = random.choice(words)
+    
+    # Scramble the chosen word
+    scrambled_letters = list(target_word)
+    random.shuffle(scrambled_letters)
+    scrambled_word = "".join(scrambled_letters)
+    
+    print(f"Your scrambled word is: {scrambled_word}")
+    
+    attempts = 3
+    while attempts > 0:
+        guess = input("\nEnter your guess: ").strip().lower()
+        
+        if guess == target_word:
+            print("Correct! Nicely done.")
+            return
+        else:
+            attempts -= 1
+            if attempts > 0:
+                print(f"Not quite. You have {attempts} attempt(s) remaining.")
+            
+    print(f"\nOut of attempts! The correct word was: {target_word}")
+
+if __name__ == "__main__":
+    run_word_scramble()
